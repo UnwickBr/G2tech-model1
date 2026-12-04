@@ -8,10 +8,10 @@
 <link rel="icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@300..700&display=swap" rel="stylesheet">
 <style>
 html,body{background:#050A18;color:#EEF2F8}
-:root{
+:root{--disp:"Funnel Display","Funnel Sans",system-ui,sans-serif;
   --night:#050A18; --deep:#081230; --navy:#0A1A3F; --paper:#EEF2F8; --ink:#0A1A3F;
   --cobalt:#2B63F2; --sky:#6FA0FF; --ice:#CFE0FF; --mint:#2FCB9B;
   --muted:#8C9AB8; --line:rgba(238,242,248,.12);
@@ -20,7 +20,7 @@ html,body{background:#050A18;color:#EEF2F8}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{font:400 16px/1.6 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font:400 16px/1.6 "Funnel Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:10px}
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- nav ---------- */
 .nav{animation:navIn 1s .25s var(--ease) both;position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px;padding:0 8px 0 10px;border-radius:999px;transition:transform .6s var(--ease)}
 .nav.hide{transform:translate(-50%,-120%)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em;padding-right:6px}
+.brand{font-family:var(--disp);display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em;padding-right:6px}
 .brand img{width:40px;height:40px;border-radius:50%;display:block}
 .links{display:flex;gap:4px}
 .links a{padding:9px 14px;border-radius:999px;font-size:14.5px;color:#D3DCEF;transition:background .25s,color .25s}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #menu .top{display:flex;justify-content:space-between;align-items:center}
 #menu .x{width:48px;height:48px;border-radius:50%;border:1px solid rgba(10,26,63,.2);display:grid;place-items:center}
 #menu ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:center}
-#menu li a{display:block;padding:10px 0;font-size:clamp(2.2rem,9vw,3.4rem);font-weight:300;letter-spacing:-.05em;line-height:1.1;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+#menu li a{display:block;padding:10px 0;font-size:clamp(2.2rem,9vw,3.4rem);font-family:var(--disp);font-weight:600;letter-spacing:-.04em;line-height:1.1;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 #menu.open li a{opacity:1;transform:none}
 #menu .btn{align-self:flex-start}
 
@@ -68,8 +68,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
   linear-gradient(90deg,#03060F 0%,#03060F 22%,rgba(3,6,15,.5) 40%,rgba(3,6,15,0) 62%),
   linear-gradient(0deg,#050A18 0%,rgba(5,10,24,0) 34%)}
-.hero-in{position:absolute;inset:auto 0 0 0;padding:0 var(--pad) clamp(110px,13vh,140px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
-h1{font-weight:300;font-size:clamp(2.8rem,6.2vw,6rem);line-height:.94;letter-spacing:-.06em}
+.hero-in{position:absolute;inset:auto 0 0 0;padding:0 var(--pad) clamp(56px,9vh,96px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+h1{font-family:var(--disp);font-weight:600;font-size:clamp(3rem,6.2vw,6.6rem);line-height:.92;letter-spacing:-.045em}
 h1 .l span{white-space:nowrap}
 h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 h1 .l span{display:block}
@@ -92,24 +92,24 @@ h1 .l span{display:block}
 /* ---------- shared section ---------- */
 section{position:relative}
 .band{padding:clamp(96px,12vw,170px) var(--pad)}
-h2{font-weight:300;font-size:clamp(2.3rem,5vw,4.4rem);line-height:.98;letter-spacing:-.055em;text-wrap:balance}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(2.3rem,4.8vw,4.4rem);line-height:1;letter-spacing:-.04em;text-wrap:balance}
 .sub{color:var(--muted);font-size:17px;max-width:38ch;margin-top:22px}
 
-/* services: sticky intro + list */
-.svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,100px);align-items:start}
-.svc-intro{position:sticky;top:130px}
-.svc-intro .btn{margin-top:34px}
-.items{display:grid;gap:12px}
-.item{position:relative;overflow:hidden;border-radius:26px;padding:34px 34px 32px;background:#0A1430;border:1px solid var(--line);transition:border-color .4s,transform .6s var(--ease)}
-.item::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(43,99,242,.32),transparent 60%);opacity:0;transition:opacity .4s}
-.item:hover{border-color:rgba(111,160,255,.4)}
-.item:hover::before{opacity:1}
-.item>*{position:relative}
-.item h3{font-weight:400;font-size:clamp(1.6rem,2.6vw,2.3rem);letter-spacing:-.045em;line-height:1.05}
-.item p{color:#A8B4CE;margin-top:12px;max-width:44ch}
-.item.feat{background:var(--cobalt);border-color:var(--cobalt)}
-.item.feat p{color:#DCE6FF}
-.item.feat::before{background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.22),transparent 60%)}
+/* services: expanding photo panels */
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(36px,5vw,60px)}
+.svc-head .sub{margin-top:0}
+.panels{display:flex;gap:10px;height:clamp(460px,40vw,580px)}
+.pn{position:relative;flex:1;min-width:0;border-radius:24px;overflow:hidden;cursor:pointer;background:#0A1430;transition:flex .9s var(--ease);outline-offset:4px}
+.pn.on{flex:4.4}
+.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:saturate(.8) brightness(.5);transition:transform 1.4s var(--ease),filter .7s var(--ease)}
+.pn.on img{transform:none;filter:none}
+.pn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,24,0) 40%,rgba(5,10,24,.75) 100%);pointer-events:none}
+.pn .vt{position:absolute;z-index:2;left:22px;bottom:24px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--disp);font-weight:500;font-size:21px;letter-spacing:-.01em;white-space:nowrap;transition:opacity .35s}
+.pn.on .vt{opacity:0}
+.pn .cap{position:absolute;z-index:2;left:20px;right:20px;bottom:20px;padding:22px 24px;border-radius:18px;opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .7s var(--ease);max-width:520px}
+.pn.on .cap{opacity:1;transform:none;transition-delay:.25s}
+.cap h3{font-family:var(--disp);font-weight:600;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.03em;line-height:1.05}
+.cap p{color:#DDE5F5;margin-top:8px;font-size:16px;line-height:1.55}
 
 /* demo: glass over blurred still */
 .demo{overflow:hidden;isolation:isolate}
@@ -156,7 +156,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .res{background:var(--navy);color:#fff;border-radius:34px;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden}
 .res::before{content:"";position:absolute;right:-30%;top:-40%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(43,99,242,.55),transparent)}
 .res>*{position:relative}
-.big{font-weight:300;font-size:clamp(5rem,11vw,9.5rem);line-height:.82;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.big{font-family:var(--disp);font-weight:500;font-size:clamp(5rem,11vw,9.5rem);line-height:.82;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
 .big small{font-size:.32em;letter-spacing:-.02em;color:var(--ice);margin-left:.15em}
 .res p{color:#BCC7DE;margin:22px 0 28px;max-width:34ch}
 
@@ -166,14 +166,14 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .steps .sub{color:#4A5878;margin-top:0}
 .bar{height:3px;margin:0 var(--pad);background:#D3DCEC;border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--cobalt);transform-origin:left;transform:scaleX(0)}
-.rail{display:flex;gap:18px;padding:34px var(--pad) clamp(80px,9vw,130px);width:max-content}
-.card{width:min(520px,80vw);min-height:380px;border-radius:34px;padding:34px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -40px rgba(10,26,63,.45)}
-.card .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--cobalt);font-weight:600;font-size:18px}
-.card h3{font-weight:300;font-size:clamp(2.2rem,3.6vw,3.2rem);letter-spacing:-.055em;line-height:1}
-.card p{color:#4A5878;margin-top:14px;max-width:32ch;font-size:17px}
-.card:nth-child(4){background:var(--cobalt);color:#fff}
-.card:nth-child(4) p{color:#DCE6FF}
-.card:nth-child(4) .n{background:rgba(255,255,255,.16);color:#fff}
+.rail{display:flex;padding:56px var(--pad) clamp(80px,9vw,130px);width:max-content}
+.st{width:max-content;min-width:min(480px,76vw);padding:40px 110px 0 0;border-top:1px solid #C9D3E6;position:relative}
+.st::before{content:"";position:absolute;left:0;top:-7px;width:13px;height:13px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 6px var(--paper)}
+.st small{display:block;font-weight:600;font-size:15px;color:var(--cobalt);margin-bottom:14px}
+.st h3{font-family:var(--disp);font-weight:600;font-size:clamp(3.6rem,7.4vw,7.2rem);line-height:.9;letter-spacing:-.05em;color:var(--ink)}
+.st p{color:#4A5878;font-size:19px;line-height:1.55;max-width:28ch;margin-top:22px}
+.st:last-child{padding-right:0}
+.st:last-child h3{color:var(--cobalt)}
 
 /* faq */
 .faq{background:var(--night)}
@@ -192,6 +192,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 /* contact */
 .contact{background:var(--cobalt);color:#fff;overflow:hidden;isolation:isolate}
 .contact .orb{position:absolute;right:-8%;top:-30%;width:min(720px,70vw);aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent 70%)}
+.contact{padding-top:clamp(80px,9vw,130px);padding-bottom:clamp(80px,9vw,130px)}
 .contact h2{font-size:clamp(2.8rem,6.8vw,6.4rem);max-width:15ch}
 .contact-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:clamp(44px,6vw,90px)}
 .contact-row p{max-width:42ch;color:#DCE6FF;font-size:17px}
@@ -203,12 +204,18 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px var(--pad) 36px;color:var(--muted);font-size:14px;background:var(--night)}
 footer a:hover{color:#fff}
 
+@media (min-width:701px){.steps{min-height:100vh;display:flex;flex-direction:column;justify-content:center}}
 @media (max-width:1000px){
   .links,.nav>.btn{display:none}
   .burger{display:grid}
   .hero-in{flex-direction:column;align-items:flex-start;gap:26px}
   .svc,.demo-in,.calc-in,.faq-in{grid-template-columns:1fr}
-  .svc-intro{position:static}
+  .svc-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .panels{flex-direction:column;height:auto}
+  .pn,.pn.on{flex:none;height:320px}
+  .pn img{transform:none;filter:none}
+  .pn .vt{display:none}
+  .pn .cap{opacity:1;transform:none;left:12px;right:12px;bottom:12px;padding:18px}
   .contact-row{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:700px){
@@ -216,13 +223,14 @@ footer a:hover{color:#fff}
   .hero::after{background:linear-gradient(0deg,#050A18 12%,rgba(5,10,24,.6) 55%,rgba(5,10,24,.15) 100%)}
   .hero-in{padding-bottom:96px}
   .lead{font-size:16px}
-  .stat{width:100%;grid-template-columns:76px 1fr;padding:16px;border-radius:22px}
-  .ring{width:76px;height:76px}.ring b{font-size:18px}
-  .item{padding:26px 24px}
   .sheet{border-radius:30px 30px 0 0;margin-top:-30px}
   .steps-head{flex-direction:column;align-items:flex-start}
   .rail{width:auto;flex-direction:column}
-  .card{width:auto;min-height:0;gap:40px}
+  .st{width:auto;min-width:0;padding:30px 0 44px}
+  h1{font-size:clamp(2.3rem,10.2vw,3.2rem)}
+  h1 .l span{white-space:normal}
+  .st h3{font-size:3.2rem}
+  .st p{font-size:17px}
   .a p{padding-right:0}
   .handle{flex-wrap:wrap;border-radius:26px;padding:14px;width:100%}
   .handle .btn{width:100%}
@@ -263,31 +271,20 @@ footer a:hover{color:#fff}
         <p class="lead hx">A G2 Tech leva inteligência artificial para o dia a dia de empresas e profissionais: automações, agentes e análises que economizam tempo de verdade.</p>
         <div class="cta hx"><a class="btn solid mag" href="#contato">Quero conversar</a><a class="btn glass mag" href="#servicos">Ver o que fazemos</a></div>
       </div>
-      <div class="stat glass hx">
-        <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="ringFg" cx="60" cy="60" r="54"/></svg><b>40%</b></div>
-        <p>Parte que pode ser automatizada</p>
-      </div>
     </div>
-    <div class="strip" aria-hidden="true"><div class="track">
-      <span class="glass">Automação de processos</span><span class="glass">Agentes de IA</span><span class="glass">Análise de dados</span><span class="glass">Conteúdo com IA</span><span class="glass">Treinamento</span>
-      <span class="glass">Automação de processos</span><span class="glass">Agentes de IA</span><span class="glass">Análise de dados</span><span class="glass">Conteúdo com IA</span><span class="glass">Treinamento</span>
-    </div></div>
   </header>
 
   <section class="band" id="servicos">
-    <div class="svc">
-      <div class="svc-intro">
-        <h2>Soluções para cada etapa da sua operação</h2>
-        <p class="sub">Começamos pelo problema do seu negócio e escolhemos a ferramenta depois.</p>
-        <a class="btn glass mag" href="#contato">Quero conversar</a>
-      </div>
-      <div class="items">
-        <article class="item feat spot"><h3>Automação de processos</h3><p>Tarefas repetitivas viram fluxos que rodam sozinhos, entre as ferramentas que você já usa.</p></article>
-        <article class="item spot"><h3>Agentes de IA</h3><p>Assistentes que atendem, qualificam e respondem com o contexto da sua empresa, a qualquer hora.</p></article>
-        <article class="item spot"><h3>Análise de dados</h3><p>Planilhas, ligações e relatórios transformados em decisões claras.</p></article>
-        <article class="item spot"><h3>Conteúdo com IA</h3><p>Textos, imagens e vídeos produzidos mais rápido, com a voz da sua marca.</p></article>
-        <article class="item spot"><h3>Treinamento</h3><p>Sua equipe aprende a usar IA no trabalho, com exemplos do seu dia a dia.</p></article>
-      </div>
+    <div class="svc-head">
+      <h2>Soluções para cada etapa da sua operação</h2>
+      <p class="sub">Começamos pelo problema do seu negócio e escolhemos a ferramenta depois.</p>
+    </div>
+    <div class="panels" id="panels">
+      <article class="pn on" tabindex="0"><img src="assets/chip.jpg" alt="" loading="lazy"><span class="vt" aria-hidden="true">Automação de processos</span><div class="cap glass"><h3>Automação de processos</h3><p>Tarefas repetitivas viram fluxos que rodam sozinhos, entre as ferramentas que você já usa.</p></div></article>
+      <article class="pn" tabindex="0"><img src="assets/svc-robots.jpg" alt="" loading="lazy"><span class="vt" aria-hidden="true">Agentes de IA</span><div class="cap glass"><h3>Agentes de IA</h3><p>Assistentes que atendem, qualificam e respondem com o contexto da sua empresa, a qualquer hora.</p></div></article>
+      <article class="pn" tabindex="0"><img src="assets/svc-data2.jpg" alt="" loading="lazy"><span class="vt" aria-hidden="true">Análise de dados</span><div class="cap glass"><h3>Análise de dados</h3><p>Planilhas, ligações e relatórios transformados em decisões claras.</p></div></article>
+      <article class="pn" tabindex="0"><img src="assets/svc-camera.jpg" alt="" loading="lazy"><span class="vt" aria-hidden="true">Conteúdo com IA</span><div class="cap glass"><h3>Conteúdo com IA</h3><p>Textos, imagens e vídeos produzidos mais rápido, com a voz da sua marca.</p></div></article>
+      <article class="pn" tabindex="0"><img src="assets/svc-laptop.jpg" alt="" loading="lazy"><span class="vt" aria-hidden="true">Treinamento</span><div class="cap glass"><h3>Treinamento</h3><p>Sua equipe aprende a usar IA no trabalho, com exemplos do seu dia a dia.</p></div></article>
     </div>
   </section>
 
@@ -324,10 +321,10 @@ footer a:hover{color:#fff}
     <div class="steps-head"><h2>Da conversa ao resultado em quatro passos</h2><p class="sub">Um processo simples, com entregas que você acompanha desde o início.</p></div>
     <div class="bar"><i id="barI"></i></div>
     <div class="rail" id="rail">
-      <div class="card"><span class="n">1</span><div><h3>Diagnóstico</h3><p>Entendemos sua rotina e achamos onde a IA economiza mais tempo.</p></div></div>
-      <div class="card"><span class="n">2</span><div><h3>Protótipo</h3><p>Você vê uma versão funcionando antes de decidir seguir.</p></div></div>
-      <div class="card"><span class="n">3</span><div><h3>Implantação</h3><p>Conectamos a solução às suas ferramentas e treinamos o time.</p></div></div>
-      <div class="card"><span class="n">4</span><div><h3>Evolução</h3><p>Medimos os resultados e ajustamos o que for preciso.</p></div></div>
+      <div class="st"><small>Passo 1</small><h3>Diagnóstico</h3><p>Entendemos sua rotina e achamos onde a IA economiza mais tempo.</p></div>
+      <div class="st"><small>Passo 2</small><h3>Protótipo</h3><p>Você vê uma versão funcionando antes de decidir seguir.</p></div>
+      <div class="st"><small>Passo 3</small><h3>Implantação</h3><p>Conectamos a solução às suas ferramentas e treinamos o time.</p></div>
+      <div class="st"><small>Passo 4</small><h3>Evolução</h3><p>Medimos os resultados e ajustamos o que for preciso.</p></div>
     </div>
   </section>
 
@@ -344,7 +341,6 @@ footer a:hover{color:#fff}
   </section>
 
   <section class="band contact sheet" id="contato">
-    <div class="orb" aria-hidden="true"></div>
     <h2>Vamos descobrir o que a IA pode fazer pelo seu negócio?</h2>
     <div class="contact-row">
       <p>Acompanhe dicas e novidades no Instagram ou mande uma mensagem direta contando o que você precisa.</p>
@@ -401,11 +397,6 @@ if(fine&&!reduce){document.querySelectorAll('.mag').forEach(el=>{
   el.addEventListener('pointerleave',()=>{el.style.transform=''});
 })}
 
-/* ring */
-const fg=document.getElementById('ringFg'),C=2*Math.PI*54;
-fg.style.strokeDasharray=C;fg.style.strokeDashoffset=C;
-setTimeout(()=>{fg.style.strokeDashoffset=C*(1-.4)},reduce?0:900);
-
 /* hero load + scroll scenes */
 if(hasG&&!reduce){
   gsap.from('h1 .l span',{yPercent:110,duration:1.3,ease:'expo.out',stagger:.1,delay:.15});
@@ -421,6 +412,11 @@ if(hasG&&!reduce){
   });
   mm.add('(max-width:700px)',()=>{gsap.to('#barI',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#rail',start:'top 70%',end:'bottom 70%',scrub:true}})});
 }else{document.getElementById('barI').style.transform='scaleX(1)'}
+
+/* painéis de serviços */
+{const pns=[...document.querySelectorAll('.pn')];
+ const act=p=>pns.forEach(x=>x.classList.toggle('on',x===p));
+ pns.forEach(p=>{p.addEventListener('pointerenter',()=>{if(fine)act(p)});p.addEventListener('click',()=>act(p));p.addEventListener('focus',()=>act(p))});}
 
 /* faq */
 document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>{
