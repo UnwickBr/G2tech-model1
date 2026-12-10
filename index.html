@@ -360,6 +360,7 @@ h1 b{font-weight:inherit}
   .pr h3{font-size:32px}
   .pr-d{font-size:16px}
 }
+.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -393,6 +394,7 @@ h1 b{font-weight:inherit}
       <img src="assets/poster.jpg" alt="" aria-hidden="true">
       <video autoplay muted loop playsinline preload="auto" poster="assets/poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
     </div>
+    <canvas class="net" id="net" aria-hidden="true"></canvas>
     <div class="hero-in" id="heroIn">
       <div>
         <h1><span class="l"><span>Inteligência artificial</span></span><span class="l"><span>para <b id="rot">automatizar</b></span></span></h1>
@@ -666,6 +668,33 @@ addEventListener('scroll',updSticky,{passive:true});updSticky();
  document.getElementById('dx').onclick=()=>dlg.close();
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  dlg.addEventListener('close',()=>{fr.removeAttribute('srcdoc');fr.src='about:blank';if(lenis)lenis.start()});}
+
+/* rede de pontos que segue o mouse no topo */
+{const cv=document.getElementById('net'),host=cv.parentElement,cx=cv.getContext&&cv.getContext('2d');
+ if(cx){const C='rgba(207,224,255,',A=.8,dpr=Math.min(devicePixelRatio||1,2);let P=[],W=0,H=0,mx=-1e4,my=-1e4,vis=true;
+  function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.min(fine?95:45,Math.round(W*H/(fine?12500:16000)));P=[];
+    for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,bx:0,by:0,r:Math.random()*1.2+1})}
+  function frame(){cx.clearRect(0,0,W,H);
+    for(const p of P){
+      if(!reduce){const dx=mx-p.x,dy=my-p.y,dd=Math.hypot(dx,dy);
+        if(dd<220&&dd>.5){const f=dd<46?-(1-dd/46)*.5:(1-dd/220)*.08;p.bx+=dx/dd*f;p.by+=dy/dd*f}
+        p.bx*=.93;p.by*=.93;p.x+=p.vx+p.bx;p.y+=p.vy+p.by;
+        if(p.x<0){p.x=0;p.vx=Math.abs(p.vx)}else if(p.x>W){p.x=W;p.vx=-Math.abs(p.vx)}
+        if(p.y<0){p.y=0;p.vy=Math.abs(p.vy)}else if(p.y>H){p.y=H;p.vy=-Math.abs(p.vy)}}}
+    cx.lineWidth=1;
+    for(let i=0;i<P.length;i++){const p=P[i];
+      for(let j=i+1;j<P.length;j++){const q=P[j],dx=p.x-q.x,dy=p.y-q.y,dd=dx*dx+dy*dy;if(dd<14400){cx.strokeStyle=C+((1-Math.sqrt(dd)/120)*.42*A)+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+      const md=Math.hypot(p.x-mx,p.y-my);
+      if(md<190){cx.strokeStyle=C+((1-md/190)*.85*A)+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke()}
+      cx.fillStyle=C+(md<190?A:A*.7)+')';cx.beginPath();cx.arc(p.x,p.y,md<190?p.r+.8:p.r,0,6.283);cx.fill()}}
+  size();frame();
+  if(!reduce){
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(host);
+    host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+    host.addEventListener('pointerleave',()=>{mx=my=-1e4});
+    (function loop(){if(vis&&!document.hidden&&!(typeof pfOpen!=='undefined'&&pfOpen))frame();requestAnimationFrame(loop)})()}
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();frame()},200)})}}
 
 route();
 
